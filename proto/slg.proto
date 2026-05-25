@@ -74,7 +74,7 @@ message TrainTroopResponse {
 
 // 战斗事件
 message BattleEvent {
-  int32 frame = 1; int32 type = 2; int32 unit_id = 3;
+  int32 frame = 1; int32 event_type = 2; int32 unit_id = 3;
   int32 target_id = 4; float x = 5; float y = 6; int32 damage = 7;
 }
 message StartBattleRequest {
