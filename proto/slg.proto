@@ -1,0 +1,109 @@
+syntax = "proto3";
+package slg;
+option java_package = "com.slg.common.proto";
+option csharp_namespace = "Slg.Proto";
+
+// 消息信封
+message MessageEnvelope {
+  int32 msg_type = 1;
+  bytes msg_body = 2;
+  int32 seq_id = 3;
+}
+
+// 消息类型枚举
+enum MsgType {
+  LOGIN_REQUEST = 0; LOGIN_RESPONSE = 1;
+  BUILD_BUILDING_REQUEST = 2; BUILD_BUILDING_RESPONSE = 3;
+  UPGRADE_BUILDING_REQUEST = 4; UPGRADE_BUILDING_RESPONSE = 5;
+  RESOURCE_SYNC = 6;
+  TRAIN_TROOP_REQUEST = 7; TRAIN_TROOP_RESPONSE = 8;
+  START_BATTLE_REQUEST = 9; START_BATTLE_RESPONSE = 10;
+  GET_PVE_STAGES_REQUEST = 11; GET_PVE_STAGES_RESPONSE = 12;
+  HEARTBEAT = 13; HEARTBEAT_ACK = 14;
+}
+
+// 建筑
+enum BuildingStatus { IDLE = 0; CONSTRUCTING = 1; UPGRADING = 2; }
+message BuildingData {
+  int32 id = 1; int32 config_id = 2; int32 level = 3;
+  int32 grid_x = 4; int32 grid_y = 5;
+  BuildingStatus status = 6; int64 finish_time = 7;
+}
+
+// 资源
+message PlayerResources {
+  int32 gold = 1; int32 wood = 2; int32 steel = 3;
+  int32 gold_per_hour = 4; int32 wood_per_hour = 5; int32 steel_per_hour = 6;
+}
+
+// 兵种
+message TroopData { int32 config_id = 1; int32 count = 2; }
+message PlayerTroops { repeated TroopData troops = 1; }
+
+// 登录
+message LoginRequest { string player_id = 1; string token = 2; }
+message LoginResponse {
+  bool success = 1; string error_msg = 2;
+  PlayerResources resources = 3; repeated BuildingData buildings = 4;
+  PlayerTroops troops = 5; PveProgress pve_progress = 6;
+}
+
+// 建造
+message BuildBuildingRequest { int32 config_id = 1; int32 grid_x = 2; int32 grid_y = 3; }
+message BuildBuildingResponse {
+  bool success = 1; string error_msg = 2;
+  BuildingData building = 3; PlayerResources resources = 4;
+}
+
+// 升级
+message UpgradeBuildingRequest { int32 building_id = 1; }
+message UpgradeBuildingResponse {
+  bool success = 1; string error_msg = 2;
+  BuildingData building = 3; PlayerResources resources = 4;
+}
+
+// 资源同步
+message ResourceSync { PlayerResources resources = 1; }
+
+// 训练士兵
+message TrainTroopRequest { int32 troop_config_id = 1; int32 count = 2; }
+message TrainTroopResponse {
+  bool success = 1; string error_msg = 2;
+  PlayerTroops troops = 3; PlayerResources resources = 4;
+}
+
+// 战斗事件
+message BattleEvent {
+  int32 frame = 1; int32 type = 2; int32 unit_id = 3;
+  int32 target_id = 4; float x = 5; float y = 6; int32 damage = 7;
+}
+message StartBattleRequest {
+  int32 stage_id = 1; int32 landing_point = 2;
+  repeated TroopData troops = 3;
+}
+message BattleReward { int32 gold = 1; int32 wood = 2; int32 steel = 3; int32 stars = 4; }
+message StartBattleResponse {
+  bool success = 1; string error_msg = 2;
+  repeated BattleEvent events = 3; int32 result = 4; BattleReward reward = 5;
+}
+
+// PvE
+message PveStage {
+  int32 stage_id = 1; int32 chapter = 2; int32 order_in_chapter = 3;
+  int32 recommend_hq_level = 4; int32 stars_required = 5;
+  int32 npc_base_id = 6;
+  int32 gold_reward = 7; int32 wood_reward = 8; int32 steel_reward = 9;
+}
+message PveProgress {
+  int32 highest_stage_unlocked = 1;
+  map<int32, int32> stage_stars = 2;
+}
+message GetPveStagesRequest {}
+message GetPveStagesResponse {
+  repeated PveStage stages = 1;
+  PveProgress progress = 2;
+}
+
+// 心跳
+message Heartbeat { int64 client_time = 1; }
+message HeartbeatAck { int64 server_time = 1; }
