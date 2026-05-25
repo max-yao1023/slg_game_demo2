@@ -1,0 +1,17 @@
+[
+  {"stageId":1,"chapter":1,"order":1,"recommendHQLevel":1,"starsRequired":0,"npcBaseId":1,"goldReward":200,"woodReward":150,"steelReward":0},
+  {"stageId":2,"chapter":1,"order":2,"recommendHQLevel":1,"starsRequired":1,"npcBaseId":1,"goldReward":250,"woodReward":180,"steelReward":0},
+  {"stageId":3,"chapter":1,"order":3,"recommendHQLevel":1,"starsRequired":3,"npcBaseId":1,"goldReward":300,"woodReward":200,"steelReward":0},
+  {"stageId":4,"chapter":1,"order":4,"recommendHQLevel":1,"starsRequired":5,"npcBaseId":1,"goldReward":350,"woodReward":250,"steelReward":30},
+  {"stageId":5,"chapter":1,"order":5,"recommendHQLevel":1,"starsRequired":7,"npcBaseId":1,"goldReward":500,"woodReward":300,"steelReward":50},
+  {"stageId":6,"chapter":2,"order":1,"recommendHQLevel":2,"starsRequired":9,"npcBaseId":2,"goldReward":400,"woodReward":300,"steelReward":50},
+  {"stageId":7,"chapter":2,"order":2,"recommendHQLevel":2,"starsRequired":11,"npcBaseId":2,"goldReward":500,"woodReward":350,"steelReward":80},
+  {"stageId":8,"chapter":2,"order":3,"recommendHQLevel":2,"starsRequired":13,"npcBaseId":2,"goldReward":600,"woodReward":400,"steelReward":100},
+  {"stageId":9,"chapter":2,"order":4,"recommendHQLevel":3,"starsRequired":15,"npcBaseId":2,"goldReward":700,"woodReward":500,"steelReward":120},
+  {"stageId":10,"chapter":2,"order":5,"recommendHQLevel":3,"starsRequired":18,"npcBaseId":2,"goldReward":1000,"woodReward":600,"steelReward":200},
+  {"stageId":11,"chapter":3,"order":1,"recommendHQLevel":3,"starsRequired":20,"npcBaseId":3,"goldReward":800,"woodReward":600,"steelReward":200},
+  {"stageId":12,"chapter":3,"order":2,"recommendHQLevel":3,"starsRequired":23,"npcBaseId":3,"goldReward":1000,"woodReward":800,"steelReward":300},
+  {"stageId":13,"chapter":3,"order":3,"recommendHQLevel":4,"starsRequired":26,"npcBaseId":3,"goldReward":1200,"woodReward":1000,"steelReward":400},
+  {"stageId":14,"chapter":3,"order":4,"recommendHQLevel":4,"starsRequired":29,"npcBaseId":3,"goldReward":1500,"woodReward":1200,"steelReward":500},
+  {"stageId":15,"chapter":3,"order":5,"recommendHQLevel":4,"starsRequired":32,"npcBaseId":3,"goldReward":2000,"woodReward":1500,"steelReward":800}
+]

@@ -1,0 +1,11 @@
+[
+  {"id":1,"name":"前哨站 Lv.1","recommendHQLevel":1,
+   "defenses":[{"configId":6,"level":1,"gridX":3,"gridY":2},{"configId":6,"level":1,"gridX":7,"gridY":2}],
+   "hqPosition":{"x":5,"y":4},"gridWidth":10,"gridHeight":7,"reward":{"gold":200,"wood":150,"steel":0}},
+  {"id":2,"name":"堡垒 Lv.2","recommendHQLevel":2,
+   "defenses":[{"configId":6,"level":1,"gridX":2,"gridY":2},{"configId":7,"level":1,"gridX":7,"gridY":1},{"configId":6,"level":1,"gridX":4,"gridY":3}],
+   "hqPosition":{"x":5,"y":5},"gridWidth":10,"gridHeight":7,"reward":{"gold":400,"wood":300,"steel":50}},
+  {"id":3,"name":"要塞 Lv.3","recommendHQLevel":3,
+   "defenses":[{"configId":6,"level":2,"gridX":1,"gridY":2},{"configId":7,"level":1,"gridX":8,"gridY":1},{"configId":8,"level":1,"gridX":4,"gridY":1},{"configId":6,"level":1,"gridX":6,"gridY":3}],
+   "hqPosition":{"x":5,"y":5},"gridWidth":10,"gridHeight":7,"reward":{"gold":800,"wood":600,"steel":200}}
+]
