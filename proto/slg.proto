@@ -1,6 +1,7 @@
 syntax = "proto3";
 package slg;
 option java_package = "com.slg.common.proto";
+option java_outer_classname = "SlgProto";
 option csharp_namespace = "Slg.Proto";
 
 // 消息信封
